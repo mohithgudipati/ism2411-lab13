@@ -43,3 +43,16 @@ print("\n=== Exercise 4: South AND revenue > 1000 ===")
 big_south = df[(df["region"] == "South") & (df["revenue"] > 1000)]
 print("Big South rows:", len(big_south))   # fewer than South alone or >1000 alone
 print(big_south.head())
+
+# Exercise 5: A new column
+print("\n=== Exercise 5: per_unit column ===")
+df["per_unit"] = df["revenue"] / df["quantity"]
+print(df.head())                           # per_unit appears as the last column
+print("Mean per-unit price:", df["per_unit"].mean())
+
+
+# Exercise 6: Unique values
+print("\n=== Exercise 6: Unique values ===")
+print(df["region"].unique())
+# dropna=False so the rows with a missing region show up as NaN in the counts.
+print(df["region"].value_counts(dropna=False))
