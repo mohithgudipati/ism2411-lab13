@@ -1,3 +1,14 @@
+#REFLECTION
+
+#1. A boolean filter checks every row in the dataframe and will return only the rows that meet a specifc condition. Pandas will keep the rows that do fulfill this condition.
+#2. df["revenue"] returns the revenue column as a Series. df[["revenue"]] returns the revenue column as a DataFrame. This matters because dependimg on your method you need to differentiate between the two. 
+#3. It is just way less tedious, with pandas i can save every step in my script and run it gain as many times as I want and know I will always get the same result. Also it is way faster and less likley to screw up.
+
+
+
+
+
+
 import os
 
 import pandas as pd
