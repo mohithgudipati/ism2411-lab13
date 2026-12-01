@@ -7,9 +7,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 CSV_IN = os.path.join(BASE, "data", "retail_sales.csv")
 CSV_OUT = os.path.join(BASE, "data", "explored.csv")
 
-# ---------------------------------------------------------------------------
+
 # Exercise 1: Load it
-# ---------------------------------------------------------------------------
+
 print("=== Exercise 1: Load it ===")
 df = pd.read_csv(CSV_IN)
 print(df.head())
@@ -17,10 +17,29 @@ print("Shape:", df.shape)                  # expected (5000, 6)
 print("Columns:", df.columns.tolist())
 print(df.dtypes)
 
-# ---------------------------------------------------------------------------
+
 # Exercise 2: Filter by region
-# ---------------------------------------------------------------------------
+
 print("\n=== Exercise 2: Filter by region ===")
 south = df[df["region"] == "South"]
 print("South rows:", len(south))
 print(south.head())                        # every region cell should say South
+
+
+
+# Exercise 3: Top 5 by revenue
+
+print("\n=== Exercise 3: Top 5 by revenue ===")
+top5 = df.sort_values("revenue", ascending=False).head(5)
+print(top5)
+# Note: the index values are not 0-4 because I did not reset the index, so
+# each row keeps its original row number from the full DataFrame.
+
+
+# Exercise 4: Two-condition filter
+
+print("\n=== Exercise 4: South AND revenue > 1000 ===")
+# & (not "and") with parentheses around each condition.
+big_south = df[(df["region"] == "South") & (df["revenue"] > 1000)]
+print("Big South rows:", len(big_south))   # fewer than South alone or >1000 alone
+print(big_south.head())
