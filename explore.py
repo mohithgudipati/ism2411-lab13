@@ -56,3 +56,18 @@ print("\n=== Exercise 6: Unique values ===")
 print(df["region"].unique())
 # dropna=False so the rows with a missing region show up as NaN in the counts.
 print(df["region"].value_counts(dropna=False))
+
+
+# Exercise 7: Select columns
+print("\n=== Exercise 7: Select columns ===")
+subset = df[["region", "product", "revenue"]]
+print("Subset shape:", subset.shape)       # (5000, 3)
+print(subset.head())
+
+# Exercise 8: Save
+print("\n=== Exercise 8: Save ===")
+df.to_csv(CSV_OUT, index=False)
+print("Saved:", CSV_OUT)
+print("File exists:", os.path.exists(CSV_OUT))
+with open(CSV_OUT) as f:
+    print("Header row:", f.readline().strip())
